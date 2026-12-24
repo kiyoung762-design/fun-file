@@ -8,6 +8,7 @@ window.__out = {};
 var results = window.__out;
 var cur = null, timer = null, states = [], errors = [];
 var IDS = (new URLSearchParams(location.search).get('ids') || '').split(',').filter(Boolean);
+var WAIT = parseInt(new URLSearchParams(location.search).get('wait') || '10000', 10);
 
 function loadAPI() {
   return new Promise(function(res){
@@ -77,6 +78,6 @@ window.__run = async function(ids, waitMs) {
   return results;
 };
 
-window.addEventListener('load', function(){ window.__run(IDS, 10000); });
+window.addEventListener('load', function(){ window.__run(IDS, WAIT); });
 </script>
 </body></html>
